@@ -1,0 +1,119 @@
+SHAK'S MAX SCHOOL MANAGER
+Application web de gestion scolaire - Institut supérieur SHAK'S MAX (Ebolowa)
+=============================================================================
+
+1. INSTALLATION (une seule fois, sur l'ordinateur de la direction - Windows)
+   a) Installer Python 3.10 ou plus récent : https://www.python.org/downloads/
+      (cocher "Add Python to PATH" pendant l'installation).
+   b) Double-cliquer sur INSTALLER.bat (internet nécessaire une fois : il installe
+      le module qui fabrique les PDF).
+   c) Double-cliquer sur DEMARRER.bat. Le navigateur s'ouvre sur l'application.
+      Laisser la fenêtre noire ouverte tant que l'application doit fonctionner.
+
+2. UTILISER DEPUIS UN TÉLÉPHONE ANDROID OU UNE TABLETTE
+   - Brancher le téléphone sur le même Wi-Fi que l'ordinateur de la direction.
+   - Ouvrir le navigateur (Chrome) et taper l'adresse "Téléphone / tablette"
+     affichée dans la fenêtre noire (exemple : http://192.168.1.20:8000).
+   - Si Windows demande d'autoriser Python sur le réseau : accepter (réseau privé).
+   - Pour utiliser l'application HORS de l'école (depuis chez soi), il faut
+     l'installer sur un serveur en ligne : voir la section 8.
+
+3. PREMIÈRE UTILISATION
+   - La première ouverture demande de créer les DEUX comptes administrateurs :
+     compte de la promotrice et compte du directeur (mêmes droits complets).
+   - Page d'accueil : "Compte administrateur" ou "Compte enseignant".
+   - Ordre conseillé : Paramètres (puis confirmer) > Filières et niveaux >
+     Années et semestres > Enseignants > Matières (avec enseignants et coefficients)
+     > Étudiants (ajout ou import Excel).
+
+4. COMPTES ET DROITS (appliqués par le serveur, pas seulement en masquant des boutons)
+   ADMINISTRATEURS (promotrice, directeur) : tout gérer, consulter toutes les notes,
+   valider, demander une correction, corriger une note déjà saisie (motif obligatoire),
+   imprimer résultats et bulletins, paramètres, sauvegardes, historique.
+   >> Choix de conception : l'administration ne saisit jamais une note vide. Elle peut
+      seulement corriger une note déjà saisie par l'enseignant (tout est tracé).
+   ENSEIGNANTS : consulter la liste des étudiants (lecture seule), voir leurs matières,
+   saisir les notes (TPE, CC, Examen final) de LEURS matières uniquement, enregistrer en
+   brouillon, soumettre à la direction. Ils ne peuvent ni créer ni modifier un étudiant,
+   une filière, une matière, un compte ou les paramètres, ni modifier une note validée.
+
+5. CIRCUIT DES NOTES
+   Enseignant : saisit > enregistre (brouillon) > soumet à la direction.
+   Direction : consulte > valide (notes verrouillées) OU renvoie pour correction.
+   Saisie d'une absence : écrire ABS dans la case (règle de calcul réglable).
+   Le semestre doit être "ouvert à la saisie" (page Années et semestres, avec dates
+   de début et de fin facultatives). Clôturer un semestre ferme la saisie.
+
+6. CALCULS (Paramètres)
+   Moyenne d'une matière = moyenne pondérée TPE / CC / Examen final.
+   VALEURS PAR DÉFAUT 20 % / 30 % / 50 % : ce sont des valeurs de départ, À CONFIRMER
+   par la direction (bouton "Confirmer les paramètres", tracé dans l'historique).
+   Moyenne générale = somme(moyenne de matière x coefficient) / somme(coefficients).
+   Règles réglables : arrondi, absence (compte pour 0 ou ignorée), note non saisie
+   (ignorée ou 0), seuil d'admission (10 par défaut).
+   Rang : moyenne décroissante, les ex aequo ont le même rang.
+   Mentions : Très bien 16+, Bien 14+, Assez bien 12+, Passable 10+, Insuffisant.
+   Décision : Admis / Ajourné, ou "En attente" s'il manque des notes.
+   Tant que toutes les notes ne sont pas validées, les PDF portent le filigrane
+   PROVISOIRE (désactivable dans Paramètres).
+
+7. DOCUMENTS
+   PDF : bulletin individuel, bulletins de toute une classe, relevé de notes,
+   liste des étudiants, fiche étudiant, résultats d'une classe (UNE page A4 paysage
+   à afficher au babillard : étudiants, matières, moyennes, rang, mention),
+   résultats d'un niveau, résultats d'une filière.
+   Excel (.xlsx) : export des étudiants et des résultats ; import des étudiants
+   (modèle fourni, .xlsx ou .csv). Historique en CSV.
+   Logo : Paramètres > Logo (PNG ou JPEG). Cachet et signature : cadres prévus sur les PDF.
+
+7bis. INSCRIPTIONS, SCOLARITÉ ET CARTES D'ÉTUDIANT (réservé aux administrateurs)
+   - Menu "Tarifs de scolarité" : saisir le montant total de la scolarité de chaque
+     classe (filière + niveau) pour l'année. Il s'applique automatiquement aux nouveaux
+     inscrits. Un tarif ajouté plus tard s'applique aux inscrits qui n'ont pas encore de montant.
+   - Menu "Inscriptions et scolarité" > "+ Nouvelle inscription" : enregistrer l'étudiant
+     (avec sa photo) ; on peut saisir en même temps un premier versement.
+   - Fiche de scolarité de chaque étudiant : montant dû, déjà payé, reste, situation
+     (Soldé / En cours / Non payé / Non défini), historique des paiements.
+   - Enregistrer un paiement : montant, date, mode (espèces, MTN Mobile Money, Orange Money,
+     virement, chèque), référence. Un reçu PDF numéroté (REC-2026-00001) est édité, avec le
+     montant en lettres. Le programme refuse un paiement supérieur au reste à payer.
+   - Une erreur ? On n'efface jamais un paiement : on l'ANNULE avec un motif (il reste
+     visible dans l'historique et le reçu porte le filigrane ANNULÉ).
+   - Bourse ou remise : "Modifier le montant dû" pour cet étudiant (motif obligatoire, tracé).
+   - Suivi : totaux (attendu, encaissé, reste à recouvrer, taux), filtres par classe et
+     par situation, état des paiements en PDF (par exemple tous les "Non payé" pour les
+     relances) et export Excel. Le tableau de bord affiche les encaissements.
+   - Carte d'étudiant : bouton "Carte" sur la ligne de l'étudiant (carte à taille réelle
+     85,6 x 54 mm, recto + verso, pour imprimante à cartes) ou "Cartes de la sélection (PDF)"
+     (planches A4 de 8 cartes, à imprimer en recto-verso). Elle reprend automatiquement :
+     nom, prénom, date et lieu de naissance, matricule, filière, niveau, année et photo.
+     Le verso porte un QR code (matricule). Sans photo enregistrée, un cadre "PHOTO" s'affiche :
+     ajoutez la photo dans la fiche de l'étudiant.
+
+8. SÉCURITÉ ET DONNÉES
+   - Mots de passe chiffrés (PBKDF2), sessions avec déconnexion automatique après
+     2 h d'inactivité, protection CSRF, blocage 10 min après 5 échecs de connexion,
+     comptes individuels, mot de passe temporaire à changer à la première connexion.
+   - Historique des actions sensibles (qui, quoi, quand, ancienne et nouvelle valeur).
+   - Sauvegarde automatique chaque jour (30 gardées) dans donnees/sauvegardes,
+     sauvegarde manuelle, téléchargement et restauration depuis la page Sauvegardes.
+     COPIER CE DOSSIER sur une clé USB régulièrement.
+   - Le réseau local utilise HTTP simple. Pour un accès par internet, installer
+     l'application sur un serveur avec HTTPS (certificat) : ne pas ouvrir le port
+     du routeur directement.
+   - Mot de passe perdu : python run.py --reset-password IDENTIFIANT
+
+9. FICHIERS
+   donnees/shaks_max.db  : TOUTES les données (ne pas supprimer)
+   donnees/photos        : photos des étudiants et enseignants
+   donnees/erreurs.log   : journal technique en cas de problème
+   Option : python run.py --port 8080  /  python run.py --local (cet ordinateur seulement)
+
+10. PAS ENCORE DANS CETTE VERSION (évolutions prévues par le cahier des charges)
+   Absences et retards, emplois du temps, espace étudiant, notifications. Les résultats par année ne sont calculés que par semestre.
+
+11. METTRE À JOUR UNE VERSION DÉJÀ INSTALLÉE
+   Fermer la fenêtre noire. Extraire le nouveau zip DANS LE MÊME DOSSIER en choisissant
+   "Remplacer les fichiers". Le dossier "donnees" (étudiants, notes, comptes) n'est pas
+   touché et la base se met à jour toute seule au démarrage. Relancer DEMARRER.bat.
+   (Inutile de relancer INSTALLER.bat.)
